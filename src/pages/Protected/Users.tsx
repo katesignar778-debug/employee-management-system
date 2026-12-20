@@ -63,13 +63,13 @@ export default function Users() {
                             </Heading>
 
                             <Text color="#BDBDBD" fontSize="sm" mt="1">
-                                System Account Management
+                                User Accounts
                             </Text>
                         </Box>
                     </Flex>
 
                     <Text color="#D0D0D0" fontSize="sm" mt="4">
-                        Manage system accounts, administrator access, and user roles.
+                        Add users and manage their access to the system.
                     </Text>
                 </Box>
 
@@ -125,7 +125,7 @@ export default function Users() {
                     </Heading>
 
                     <Text color="#BDBDBD" fontSize="xs" mt="2">
-                        Registered system accounts
+                        All registered users
                     </Text>
                 </Box>
 
@@ -151,7 +151,7 @@ export default function Users() {
                     </Heading>
 
                     <Text color="#BDBDBD" fontSize="xs" mt="2">
-                        Users with admin access
+                        Accounts with admin access
                     </Text>
                 </Box>
 
@@ -177,7 +177,7 @@ export default function Users() {
                     </Heading>
 
                     <Text color="#BDBDBD" fontSize="xs" mt="2">
-                        Users without admin access
+                        Accounts without admin access
                     </Text>
                 </Box>
             </Grid>
@@ -203,11 +203,11 @@ export default function Users() {
                 >
                     <Box>
                         <Heading fontSize="lg" fontWeight="700">
-                            User Directory
+                            User List
                         </Heading>
 
                         <Text color="#BDBDBD" fontSize="xs" mt="1">
-                            View registered accounts and their access roles.
+                            Registered users and their roles.
                         </Text>
                     </Box>
 

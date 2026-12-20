@@ -85,13 +85,13 @@ export default function Employees() {
                             </Heading>
 
                             <Text color="#BDBDBD" fontSize="sm" mt="1">
-                                Employee Records Management
+                                Employee Records
                             </Text>
                         </Box>
                     </Flex>
 
                     <Text color="#D0D0D0" fontSize="sm" mt="4">
-                        Manage, organize, and maintain your employee information.
+                        Keep employee information organized and up to date.
                     </Text>
                 </Box>
 
@@ -139,7 +139,7 @@ export default function Employees() {
 
                 <Box>
                     <Text color="#BDBDBD" fontSize="sm">
-                        Total Registered Employees
+                        Total Employees
                     </Text>
 
                     <Heading fontSize="2xl" fontWeight="700" mt="1">
@@ -169,11 +169,11 @@ export default function Employees() {
                 >
                     <Box>
                         <Heading fontSize="lg" fontWeight="700">
-                            Employee Directory
+                            Employee List
                         </Heading>
 
                         <Text color="#BDBDBD" fontSize="xs" mt="1">
-                            View and manage employee records.
+                            List of all registered employees.
                         </Text>
                     </Box>
 

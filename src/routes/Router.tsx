@@ -9,7 +9,7 @@ import Users from '@/pages/Protected/Users'
 
 export default function Router() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename="/employee-management-system">
             <Routes>
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
 

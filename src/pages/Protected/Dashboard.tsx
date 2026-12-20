@@ -33,13 +33,13 @@ export default function Dashboard() {
         {
             title: 'Total Employees',
             value: employees.length,
-            description: 'Registered employees',
+            description: 'Employees in the records',
             icon: LuUsers,
         },
         {
             title: 'Total Users',
             value: users.length,
-            description: 'System accounts',
+            description: 'Registered system users',
             icon: LuUserCog,
         },
         {
@@ -51,31 +51,22 @@ export default function Dashboard() {
     ]
 
     return (
-        <Box
-            w="100%"
-            minH="100%"
-            bg="#292929"
-            color="white"
-            p={{ base: '1rem', md: '2rem' }}
-            borderRadius="xl"
-        >
+        <Box w="100%" minH="100%" bg="#292929" color="white" p={{ base: '1rem', md: '2rem' }} borderRadius="xl">
             <Stack gap="7">
 
-                <Flex
-                    justify="space-between"
-                    align={{ base: 'start', md: 'center' }}
-                    direction={{ base: 'column', md: 'row' }}
-                    gap="3"
-                >
+                {/* Dashboard Header */}
+                <Flex justify="space-between" align={{ base: 'start', md: 'center' }} direction={{ base: 'column', md: 'row' }} gap="3">
                     <Box>
                         <Text color="#E5BC62" fontSize="xs" fontWeight="700" letterSpacing="widest" mb="2">
                             EMPLOYEE MANAGEMENT SYSTEM
                         </Text>
+
                         <Heading fontSize={{ base: '2xl', md: '3xl' }} fontWeight="700">
                             Dashboard
                         </Heading>
+
                         <Text color="#BDBDBD" fontSize="sm" mt="2">
-                            Welcome back! Here's an overview of your system.
+                            View the current records and system information.
                         </Text>
                     </Box>
 
@@ -84,33 +75,30 @@ export default function Dashboard() {
                             <LuActivity size={18} />
                         </Box>
                         <Text fontSize="sm" color="#D0D0D0">
-                            System Dashboard
+                            System Overview
                         </Text>
                     </Flex>
                 </Flex>
 
-                <Box
-                    position="relative"
-                    overflow="hidden"
-                    p={{ base: '6', md: '9' }}
-                    bg="#353535"
-                    border="1px solid"
-                    borderColor="#C49A42"
-                    borderRadius="2xl"
-                >
+                {/* Welcome Banner */}
+                <Box position="relative" overflow="hidden" p={{ base: '6', md: '9' }} bg="#353535" border="1px solid" borderColor="#C49A42" borderRadius="2xl">
                     <Flex justify="space-between" align="center" gap="5" direction={{ base: 'column', md: 'row' }}>
                         <Box flex="1">
                             <Text color="#E5BC62" fontSize="sm" fontWeight="700" letterSpacing="widest">
-                                WELCOME TO YOUR WORKSPACE
+                                WELCOME
                             </Text>
+
                             <Heading fontSize={{ base: '2xl', md: '4xl' }} fontWeight="700" mt="3" lineHeight="1.2">
-                                Manage Your Workforce
+                                Employee Records
                                 <Text as="span" color="#E5BC62">
-                                    {' '}Smarter.
+                                    {' '}Management
                                 </Text>
                             </Heading>
+
                             <Text color="#D0D0D0" fontSize={{ base: 'sm', md: 'md' }} mt="4" maxW="34rem" lineHeight="1.8">
-                                Organize employee records, manage system accounts, and monitor your workforce through one convenient platform.
+                                This system helps keep employee information
+                                organized and makes it easier to manage
+                                records and user accounts.
                             </Text>
                         </Box>
 
@@ -120,13 +108,14 @@ export default function Dashboard() {
                     </Flex>
                 </Box>
 
+                {/* Statistics */}
                 <Box>
                     <Box mb="4">
                         <Heading fontSize="xl" fontWeight="700">
-                            Overview Statistics
+                            System Statistics
                         </Heading>
                         <Text color="#BDBDBD" fontSize="sm" mt="1">
-                            Summary of your employee management system.
+                            Current number of employees and system users.
                         </Text>
                     </Box>
 
@@ -149,6 +138,7 @@ export default function Dashboard() {
                                         <Text color="#D0D0D0" fontSize="sm" fontWeight="500">
                                             {item.title}
                                         </Text>
+
                                         <Flex w="45px" h="45px" borderRadius="lg" bg="#292929" color="#E5BC62" align="center" justify="center">
                                             <Icon size={23} />
                                         </Flex>
@@ -167,17 +157,19 @@ export default function Dashboard() {
                     </Grid>
                 </Box>
 
+                {/* System Overview */}
                 <Box bg="#353535" border="1px solid" borderColor="#505050" borderRadius="xl" p={{ base: '5', md: '6' }}>
                     <Flex align="center" gap="3" mb="5">
                         <Flex w="42px" h="42px" borderRadius="lg" bg="#292929" color="#E5BC62" align="center" justify="center">
                             <LuActivity size={22} />
                         </Flex>
+
                         <Box>
                             <Heading fontSize="lg" fontWeight="700">
-                                System Overview
+                                System Features
                             </Heading>
                             <Text color="#BDBDBD" fontSize="xs" mt="1">
-                                Your management workspace
+                                Main functions of the system
                             </Text>
                         </Box>
                     </Flex>
@@ -187,10 +179,13 @@ export default function Dashboard() {
                             <Box color="#E5BC62">
                                 <LuUsers size={28} />
                             </Box>
+
                             <Box>
-                                <Text fontWeight="600">Employee Management</Text>
+                                <Text fontWeight="600">
+                                    Employee Records
+                                </Text>
                                 <Text color="#BDBDBD" fontSize="xs" mt="1">
-                                    Organize and manage employee information.
+                                    Add, update, view, and delete employee information.
                                 </Text>
                             </Box>
                         </Flex>
@@ -199,10 +194,13 @@ export default function Dashboard() {
                             <Box color="#E5BC62">
                                 <LuUserCog size={28} />
                             </Box>
+
                             <Box>
-                                <Text fontWeight="600">User Management</Text>
+                                <Text fontWeight="600">
+                                    User Accounts
+                                </Text>
                                 <Text color="#BDBDBD" fontSize="xs" mt="1">
-                                    Manage system accounts and permissions.
+                                    Manage user accounts and their access permissions.
                                 </Text>
                             </Box>
                         </Flex>
@@ -212,6 +210,7 @@ export default function Dashboard() {
                         <Text color="#BDBDBD" fontSize="xs">
                             Employee Management System
                         </Text>
+
                         <Flex align="center" gap="2" color="#E5BC62">
                             <LuArrowUpRight size={15} />
                             <Text fontSize="xs" fontWeight="600">
