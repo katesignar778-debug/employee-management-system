@@ -1,14 +1,19 @@
 
 import { useState, type FormEvent } from 'react'
 import {
+    Box,
     Button,
     CloseButton,
     Dialog,
     Field,
+    Flex,
     Input,
     Portal,
     SimpleGrid,
+    Stack,
+    Text,
 } from '@chakra-ui/react'
+import { LuUserPlus, LuUsers } from 'react-icons/lu'
 import {
     EMPTY_EMPLOYEE_FORM,
     EMPLOYEE_FIELDS,
@@ -106,84 +111,239 @@ export default function EmployeeFormDialog({
             onOpenChange={(details) => {
                 if (!details.open) onClose()
             }}
-            placement='center'
+            placement="center"
         >
             <Portal>
-                <Dialog.Backdrop />
-                <Dialog.Positioner px='1rem'>
-                    <Dialog.Content maxW='32rem' borderRadius='sm'>
+                <Dialog.Backdrop bg="blackAlpha.800" />
+
+                <Dialog.Positioner px="1rem" py="1rem">
+                    <Dialog.Content
+                        maxW="40rem"
+                        maxH="90vh"
+                        overflow="hidden"
+                        bg="#353535"
+                        color="white"
+                        border="1px solid"
+                        borderColor="#C49A42"
+                        borderRadius="2xl"
+                        shadow="2xl"
+                    >
                         <form onSubmit={handleSubmit}>
-                            <Dialog.Header>
-                                <Dialog.Title fontSize='1.125rem'>
-                                    {employee ? 'Update Employee' : 'Add Employee'}
-                                </Dialog.Title>
+                            {/* Header */}
+                            <Dialog.Header
+                                bg="#303030"
+                                borderBottom="1px solid"
+                                borderColor="#505050"
+                                px="6"
+                                py="5"
+                            >
+                                <Flex align="center" gap="4" w="100%">
+                                    <Flex
+                                        align="center"
+                                        justify="center"
+                                        boxSize="3rem"
+                                        flexShrink={0}
+                                        bg="#C49A42"
+                                        color="#292929"
+                                        borderRadius="xl"
+                                    >
+                                        <LuUsers size={23} />
+                                    </Flex>
+
+                                    <Box flex="1">
+                                        <Dialog.Title
+                                            fontSize="xl"
+                                            fontWeight="700"
+                                            color="#E5BC62"
+                                        >
+                                            {employee
+                                                ? 'Update Employee'
+                                                : 'Add New Employee'}
+                                        </Dialog.Title>
+
+                                        <Text
+                                            fontSize="sm"
+                                            color="#BDBDBD"
+                                            mt="1"
+                                        >
+                                            {employee
+                                                ? 'Update the employee details below.'
+                                                : 'Complete the form to register a new employee.'}
+                                        </Text>
+                                    </Box>
+                                </Flex>
                             </Dialog.Header>
 
-                            <Dialog.Body>
-                                <SimpleGrid
-                                    columns={{ base: 1, md: 2 }}
-                                    gap='0.875rem'
-                                >
-                                    {EMPLOYEE_FIELDS.map((field) => (
-                                        <Field.Root
-                                            key={field.key}
-                                            required={field.required}
-                                            invalid={!!errors[field.key]}
+                            {/* Form Body */}
+                            <Dialog.Body
+                                px="6"
+                                py="6"
+                                overflowY="auto"
+                            >
+                                <Stack gap="5">
+                                    <Box>
+                                        <Text
+                                            fontSize="xs"
+                                            fontWeight="700"
+                                            color="#E5BC62"
+                                            letterSpacing="wider"
+                                            mb="1"
                                         >
-                                            <Field.Label fontSize='0.8125rem'>
-                                                {field.label}
-                                            </Field.Label>
+                                            EMPLOYEE INFORMATION
+                                        </Text>
 
-                                            <Input
-                                                type={field.type ?? 'text'}
-                                                value={values[field.key]}
-                                                onChange={(e) => {
-                                                    setValues((prev) => ({
-                                                        ...prev,
-                                                        [field.key]: e.target.value,
-                                                    }))
+                                        <Text
+                                            fontSize="xs"
+                                            color="#AFAFAF"
+                                        >
+                                            Fields marked as required must be completed.
+                                        </Text>
+                                    </Box>
 
-                                                    setErrors((prev) => ({
-                                                        ...prev,
-                                                        [field.key]: '',
-                                                    }))
-                                                }}
-                                                placeholder={field.placeholder}
-                                                h='2.5rem'
-                                                fontSize='0.875rem'
-                                            />
+                                    <SimpleGrid
+                                        columns={{ base: 1, md: 2 }}
+                                        gap="5"
+                                    >
+                                        {EMPLOYEE_FIELDS.map((field) => (
+                                            <Field.Root
+                                                key={field.key}
+                                                required={field.required}
+                                                invalid={!!errors[field.key]}
+                                            >
+                                                <Field.Label
+                                                    color="#E5BC62"
+                                                    fontSize="sm"
+                                                    fontWeight="600"
+                                                    mb="2"
+                                                >
+                                                    {field.label}
+                                                </Field.Label>
 
-                                            {errors[field.key] && (
-                                                <Field.ErrorText>
-                                                    {errors[field.key]}
-                                                </Field.ErrorText>
-                                            )}
-                                        </Field.Root>
-                                    ))}
-                                </SimpleGrid>
+                                                <Input
+                                                    type={field.type ?? 'text'}
+                                                    value={values[field.key]}
+                                                    onChange={(e) => {
+                                                        setValues((prev) => ({
+                                                            ...prev,
+                                                            [field.key]: e.target.value,
+                                                        }))
+
+                                                        setErrors((prev) => ({
+                                                            ...prev,
+                                                            [field.key]: '',
+                                                        }))
+                                                    }}
+                                                    placeholder={field.placeholder}
+                                                    h="3rem"
+                                                    fontSize="sm"
+                                                    bg="#292929"
+                                                    color="white"
+                                                    border="1px solid"
+                                                    borderColor={
+                                                        errors[field.key]
+                                                            ? '#E05252'
+                                                            : '#606060'
+                                                    }
+                                                    borderRadius="lg"
+                                                    _placeholder={{
+                                                        color: '#999999',
+                                                    }}
+                                                    _hover={{
+                                                        borderColor: '#C49A42',
+                                                    }}
+                                                    _focus={{
+                                                        borderColor: '#E5BC62',
+                                                        boxShadow: '0 0 0 1px #E5BC62',
+                                                    }}
+                                                />
+
+                                                {errors[field.key] && (
+                                                    <Field.ErrorText>
+                                                        {errors[field.key]}
+                                                    </Field.ErrorText>
+                                                )}
+                                            </Field.Root>
+                                        ))}
+                                    </SimpleGrid>
+
+                                    <Box
+                                        bg="#303030"
+                                        border="1px solid"
+                                        borderColor="#505050"
+                                        borderRadius="lg"
+                                        p="3"
+                                    >
+                                        <Text
+                                            fontSize="xs"
+                                            color="#BDBDBD"
+                                        >
+                                            <Text
+                                                as="span"
+                                                color="#E5BC62"
+                                                fontWeight="700"
+                                            >
+                                                Reminder:
+                                            </Text>{' '}
+                                            Please double-check the employee's
+                                            contact information before saving.
+                                        </Text>
+                                    </Box>
+                                </Stack>
                             </Dialog.Body>
 
-                            <Dialog.Footer gap='0.5rem'>
+                            {/* Footer */}
+                            <Dialog.Footer
+                                bg="#303030"
+                                borderTop="1px solid"
+                                borderColor="#505050"
+                                px="6"
+                                py="4"
+                                gap="3"
+                            >
                                 <Button
-                                    type='button'
-                                    variant='outline'
-                                    size='sm'
+                                    type="button"
+                                    variant="outline"
+                                    borderColor="#777777"
+                                    color="#D0D0D0"
+                                    borderRadius="lg"
                                     onClick={onClose}
+                                    _hover={{
+                                        bg: '#454545',
+                                        borderColor: '#AAAAAA',
+                                    }}
                                 >
                                     Cancel
                                 </Button>
 
                                 <Button
-                                    type='submit'
-                                    size='sm'
+                                    type="submit"
+                                    bg="#C49A42"
+                                    color="#252525"
+                                    fontWeight="700"
+                                    borderRadius="lg"
                                     loading={saving}
+                                    _hover={{
+                                        bg: '#E5BC62',
+                                        transform: 'translateY(-1px)',
+                                    }}
                                 >
-                                    {employee ? 'Update' : 'Add'}
+                                    <LuUserPlus />
+                                    {employee ? 'Save Changes' : 'Add Employee'}
                                 </Button>
                             </Dialog.Footer>
 
                             <Dialog.CloseTrigger asChild>
-                                <CloseButton size='sm' />
+                                <CloseButton
+                                    size="sm"
+                                    position="absolute"
+                                    top="4"
+                                    right="4"
+                                    color="#D0D0D0"
+                                    _hover={{
+                                        bg: '#505050',
+                                        color: 'white',
+                                    }}
+                                />
                             </Dialog.CloseTrigger>
                         </form>
                     </Dialog.Content>

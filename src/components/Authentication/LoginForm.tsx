@@ -4,13 +4,14 @@ import {
     Box,
     Button,
     Field,
-    Heading,
     IconButton,
     Input,
     Stack,
     Text,
+    Flex,
 } from '@chakra-ui/react'
-import { LuEye, LuEyeOff } from 'react-icons/lu'
+
+import { LuEye, LuEyeOff, LuMail, LuLockKeyhole } from 'react-icons/lu'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '@/utils/supabase'
 
@@ -28,7 +29,7 @@ const LOGIN_FIELDS: {
 }[] = [
     {
         name: 'email',
-        label: 'Email',
+        label: 'Email Address',
         type: 'email',
         placeholder: 'name@company.com',
         autoComplete: 'email',
@@ -92,33 +93,19 @@ export default function LoginForm() {
 
     return (
         <Box
-            as='form'
+            as="form"
             onSubmit={handleSubmit}
-            w='100%'
-            maxW='26rem'
-            bg='bg.panel'
-            borderWidth='1px'
-            borderRadius='sm'
-            p={{ base: '1.25rem', md: '2rem' }}
-            boxShadow='sm'
+            w="100%"
+            color="white"
         >
-            <Stack gap='1.25rem'>
-                <Stack gap='0.25rem'>
-                    <Heading
-                        fontSize={{ base: '1.375rem', md: '1.5rem' }}
-                        fontWeight='600'
-                        lineHeight='1.3'
-                    >
-                        Sign in
-                    </Heading>
-                    <Text fontSize='0.875rem' color='fg.muted'>
-                        Employee Management System
-                    </Text>
-                </Stack>
+            <Stack gap="5">
 
-                <Stack gap='1rem'>
+                {/* Login Fields */}
+                <Stack gap="5">
                     {LOGIN_FIELDS.map((field) => {
                         const isPassword = field.name === 'password'
+                        const Icon = isPassword ? LuLockKeyhole : LuMail
+
                         const inputType =
                             isPassword && showPassword
                                 ? 'text'
@@ -127,13 +114,27 @@ export default function LoginForm() {
                         return (
                             <Field.Root key={field.name} required>
                                 <Field.Label
-                                    fontSize='0.875rem'
-                                    fontWeight='500'
+                                    color="#E5BC62"
+                                    fontSize="sm"
+                                    fontWeight="600"
+                                    mb="2"
                                 >
                                     {field.label}
                                 </Field.Label>
 
-                                <Box position='relative' w='100%'>
+                                <Box position="relative" w="100%">
+                                    <Flex
+                                        position="absolute"
+                                        left="3"
+                                        top="50%"
+                                        transform="translateY(-50%)"
+                                        color="#BDBDBD"
+                                        zIndex="1"
+                                        pointerEvents="none"
+                                    >
+                                        <Icon size={18} />
+                                    </Flex>
+
                                     <Input
                                         type={inputType}
                                         value={values[field.name]}
@@ -145,28 +146,47 @@ export default function LoginForm() {
                                         }
                                         placeholder={field.placeholder}
                                         autoComplete={field.autoComplete}
-                                        h='2.75rem'
-                                        fontSize='0.9375rem'
-                                        pr={isPassword ? '2.75rem' : '0.875rem'}
+                                        h="3.25rem"
+                                        fontSize="sm"
+                                        bg="#292929"
+                                        color="white"
+                                        borderColor="#606060"
+                                        borderRadius="lg"
+                                        pl="11"
+                                        pr={isPassword ? '12' : '4'}
+                                        _placeholder={{
+                                            color: '#999999',
+                                        }}
+                                        _hover={{
+                                            borderColor: '#C49A42',
+                                        }}
+                                        _focus={{
+                                            borderColor: '#E5BC62',
+                                            boxShadow: '0 0 0 1px #E5BC62',
+                                        }}
                                     />
 
                                     {isPassword && (
                                         <IconButton
-                                            type='button'
+                                            type="button"
                                             aria-label={
                                                 showPassword
                                                     ? 'Hide password'
                                                     : 'Show password'
                                             }
-                                            variant='ghost'
-                                            size='sm'
-                                            position='absolute'
-                                            right='0.25rem'
-                                            top='50%'
-                                            transform='translateY(-50%)'
+                                            variant="ghost"
+                                            color="#E5BC62"
+                                            size="sm"
+                                            position="absolute"
+                                            right="2"
+                                            top="50%"
+                                            transform="translateY(-50%)"
                                             onClick={() =>
                                                 setShowPassword((prev) => !prev)
                                             }
+                                            _hover={{
+                                                bg: 'rgba(229,188,98,0.1)',
+                                            }}
                                         >
                                             {showPassword ? (
                                                 <LuEyeOff />
@@ -181,23 +201,68 @@ export default function LoginForm() {
                     })}
                 </Stack>
 
+                {/* Error Message */}
                 {error && (
-                    <Text fontSize='0.8125rem' color='fg.error'>
-                        {error}
-                    </Text>
+                    <Box
+                        bg="#4A2929"
+                        border="1px solid"
+                        borderColor="#A64B4B"
+                        borderRadius="lg"
+                        p="3"
+                    >
+                        <Text
+                            fontSize="sm"
+                            color="#FFB4B4"
+                            lineHeight="1.6"
+                        >
+                            {error}
+                        </Text>
+                    </Box>
                 )}
 
+                {/* Sign In Button */}
                 <Button
-                    type='submit'
-                    w='100%'
-                    h='2.75rem'
-                    fontSize='0.9375rem'
-                    fontWeight='500'
+                    type="submit"
+                    w="100%"
+                    h="3.25rem"
+                    bg="#C49A42"
+                    color="#252525"
+                    fontSize="sm"
+                    fontWeight="800"
+                    letterSpacing="wide"
+                    borderRadius="lg"
                     loading={loading}
                     disabled={loading}
+                    _hover={{
+                        bg: '#E5BC62',
+                        transform: 'translateY(-2px)',
+                        shadow: 'md',
+                    }}
+                    _active={{
+                        transform: 'translateY(0)',
+                    }}
+                    transition="all 0.2s"
                 >
-                    Sign in
+                    SIGN IN TO YOUR ACCOUNT
                 </Button>
+
+                {/* Security Note */}
+                <Flex
+                    justify="center"
+                    align="center"
+                    gap="2"
+                    pt="2"
+                >
+                    <LuLockKeyhole size={13} color="#C49A42" />
+
+                    <Text
+                        color="#AFAFAF"
+                        fontSize="xs"
+                    >
+                        Your account is protected by secure authentication.
+                    </Text>
+                </Flex>
+
             </Stack>
         </Box>
     )
